@@ -9,13 +9,39 @@ import { SITE_TITLE } from '../consts';
 		<div class="internal-links">
 			<HeaderLink href="/">Home</HeaderLink>
 		</div>
+		<button class="theme-toggle" type="button" aria-label="Switch to light mode">
+			<span class="theme-icon" aria-hidden="true">☀</span>
+		</button>
 	</nav>
 </header>
+<script>
+	const toggle = document.querySelector<HTMLButtonElement>('.theme-toggle');
+	const icon = toggle?.querySelector<HTMLElement>('.theme-icon');
+
+	function updateToggle() {
+		const isDark = document.documentElement.dataset.theme !== 'light';
+		if (toggle) {
+			toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+		}
+		if (icon) {
+			icon.textContent = isDark ? '☀' : '☾';
+		}
+	}
+
+	updateToggle();
+
+	toggle?.addEventListener('click', () => {
+		const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+		document.documentElement.dataset.theme = nextTheme;
+		localStorage.setItem('theme', nextTheme);
+		updateToggle();
+	});
+</script>
 <style>
 	header {
 		margin: 0;
 		padding: 0 1em;
-		background: white;
+		background: var(--surface);
 		box-shadow: 0 2px 8px rgba(var(--black), 5%);
 	}
 	h2 {
@@ -48,5 +74,23 @@ import { SITE_TITLE } from '../consts';
 		display: flex;
 		justify-content: center;
 		grid-column: 2;
+	}
+	.theme-toggle {
+		grid-column: 3;
+		justify-self: end;
+		display: inline-grid;
+		width: 2.25em;
+		height: 2.25em;
+		margin: 0;
+		padding: 0;
+		place-items: center;
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		background: var(--surface);
+		color: var(--text);
+		cursor: pointer;
+	}
+	.theme-toggle:hover {
+		background: var(--surface-hover);
 	}
 </style>
