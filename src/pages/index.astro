@@ -13,18 +13,77 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 	<body>
 		<Header />
 		<main>
-			<h1>🧑‍🚀 Hello!</h1>
+			<h1>Hello!</h1>
 			<p>
 				Welcome to FYI HPEN ID.
+				Please use ctrl + F to search for any topic you want to learn about.
 			</p>
 			<p>
 				Here are a few common questions:</p>
-			<ul>
-				<li>Aruba Validated Solution Guide <a href="https://arubanetworking.hpe.com/techdocs/VSG/"
-					>read the docs</a></li>
-				<li>Juniper Validated Design <a href="https://networkingdocs.hpe.com/documentation/validated-designs/"
-					>read the docs</a></li>
-			</ul>
+			<div class="documentation-columns">
+				<section>
+					<h2>Aruba</h2>
+					<ul>
+						<li>Aruba Validated Solution Guide <a href="https://arubanetworking.hpe.com/techdocs/VSG/"
+							>read the docs</a></li>
+						<li>Aruba Documentation <a href="https://arubanetworking.hpe.com/techdocs/ArubaDocPortal/content/docportal.htm"
+							>read the docs</a></li>
+						<li>Aruba Wireless AOS-8 <a href="https://arubanetworking.hpe.com/techdocs/ArubaDocPortal/content/new-portal/aos8.html"
+							>read the docs</a></li>
+						<li>Aruba Wireless Instant Mode <a href="https://arubanetworking.hpe.com/techdocs/ArubaDocPortal/content/new-portal/instant.html"
+							>read the docs</a></li>
+						<li>Aruba Wireless AOS-10 <a href="https://arubanetworking.hpe.com/techdocs/ArubaDocPortal/content/new-portal/aos10.html"
+							>read the docs</a></li>
+						<li>Aruba Switch AOS-CX <a href="https://arubanetworking.hpe.com/techdocs/ArubaDocPortal/content/new-portal/aoscx.html"
+							>read the docs</a></li>
+						<li>Aruba Switch AOS-S <a href="https://arubanetworking.hpe.com/techdocs/ArubaDocPortal/content/new-portal/aoss.html"
+							>read the docs</a></li>
+						<li>Aruba Central <a href="https://arubanetworking.hpe.com/techdocs/ArubaDocPortal/content/new-portal/central.html"
+							>read the docs</a></li>
+						<li>Aruba AirWave <a href="https://arubanetworking.hpe.com/techdocs/ArubaDocPortal/content/new-portal/airwave.html"
+							>read the docs</a></li>
+						<li>Aruba Fabric Composer <a href="https://arubanetworking.hpe.com/techdocs/ArubaDocPortal/content/new-portal/fabric-composer.html"
+							>read the docs</a></li>
+						<li>Aruba ClearPass <a href="https://arubanetworking.hpe.com/techdocs/ArubaDocPortal/content/new-portal/clearpass.html"
+							>read the docs</a></li>
+						<li>Aruba NAC Technical Guide <a href="https://arubanetworking.hpe.com/techdocs/NAC/"
+							>read the docs</a></li>
+					</ul>
+				</section>
+				<section>
+					<h2>Juniper</h2>
+					<ul>
+						<li>Juniper Validated Design <a href="https://networkingdocs.hpe.com/documentation/validated-designs/"
+							>read the docs</a></li>
+						<li>Juniper Documentation <a href="https://networkingdocs.hpe.com/documentation/juniper/"
+							>read the docs</a></li>
+						<li>Junos Release Notes <a href="https://networkingdocs.hpe.com/documentation/product/us/en/junos-os/#cat=release_notes"
+							>read the docs</a></li>
+						<li>Junos Evolved Release Notes <a href="https://networkingdocs.hpe.com/documentation/product/us/en/junos-os-evolved/#cat=release_notes"
+							>read the docs</a></li>
+						<li>Mist AI <a href="https://networkingdocs.hpe.com/documentation/product/us/en/mist/"
+							>read the docs</a></li>
+						<li>Mist Access Points <a href="https://networkingdocs.hpe.com/documentation/product/us/en/mist/#cat=wireless"
+							>read the docs</a></li>
+						<li>Mist Wireless <a href="https://networkingdocs.hpe.com/documentation/product/us/en/mist-wi-fi-assurance/"
+							>read the docs</a></li>
+						<li>Mist Wired Switching <a href="https://networkingdocs.hpe.com/documentation/product/us/en/mist-wired-assurance/"
+							>read the docs</a></li>
+						<li>Mist SD-WAN <a href="https://networkingdocs.hpe.com/documentation/product/us/en/mist-wan-assurance/"
+							>read the docs</a></li>
+						<li>Juniper Routing Director <a href="https://networkingdocs.hpe.com/documentation/product/us/en/routing-director/"
+							>read the docs</a></li>
+						<li>Juniper Apstra <a href="https://networkingdocs.hpe.com/documentation/product/us/en/apstra/"
+							>read the docs</a></li>
+						<li>Juniper Data Center Assurance <a href="https://networkingdocs.hpe.com/documentation/product/us/en/data-center-assurance/"
+							>read the docs</a></li>
+						<li>Juniper Security Director <a href="https://networkingdocs.hpe.com/documentation/product/us/en/security-director-on-prem/"
+							>read the docs</a></li>
+						<li>Juniper Security Director Cloud <a href="https://networkingdocs.hpe.com/documentation/product/us/en/juniper-security-director-cloud/"
+							>read the docs</a></li>
+					</ul>
+				</section>
+			</div>
 			<p>
 				Have fun!
 			</p>
@@ -32,3 +91,34 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 		<Footer />
 	</body>
 </html>
+
+<style>
+	main {
+		width: 1100px;
+	}
+
+	.documentation-columns {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 3em;
+	}
+
+	.documentation-columns section {
+		min-width: 0;
+	}
+
+	.documentation-columns h2 {
+		font-size: 1.6em;
+	}
+
+	.documentation-columns ul {
+		padding-left: 1.25em;
+	}
+
+	@media (max-width: 720px) {
+		.documentation-columns {
+			grid-template-columns: 1fr;
+			gap: 1em;
+		}
+	}
+</style>
